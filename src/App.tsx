@@ -117,7 +117,7 @@ function App() {
 		setToothChartData((prev) => {
 			const updatedTeeth = prev.teeth.map((tooth) =>
 				tooth.toothID === toothId
-					? { ...tooth, visible: !tooth.visible }
+					? { ...tooth, isVisible: !tooth.isVisible }
 					: tooth
 			);
 			return { ...prev, teeth: updatedTeeth };

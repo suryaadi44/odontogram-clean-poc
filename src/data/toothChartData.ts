@@ -9,15 +9,15 @@ export class ToothChartDataManager {
 
 		return {
 			toothID: toothId,
-			visible: !isPrimary, // hide primary teeth by default
-			hideNumber: false,
+			isVisible: !isPrimary, // hide primary teeth by default
+			isHideNumber: false,
 			position: [position.x, position.y, position.z],
 			rotation: [0, 0, 0],
-			color: "#FAFAF0",
+			defaultColor: "#FAFAF0",
 			isImplant: false,
 			isRCT: false,
-			isPontic: false,
-			isCrown: false,
+			// isPontic: false,
+			// isCrown: false,
 			drawBigX: false,
 			colorX: "#FF0000",
 			colorRCT: "#FF0000",
@@ -123,7 +123,7 @@ export class ToothChartDataManager {
 		visible: boolean
 	): ToothChartData {
 		const updatedTeeth = data.teeth.map((tooth) =>
-			tooth.toothID === toothId ? { ...tooth, visible } : tooth
+			tooth.toothID === toothId ? { ...tooth, isVisible: visible } : tooth
 		);
 
 		return { ...data, teeth: updatedTeeth };
@@ -138,7 +138,7 @@ export class ToothChartDataManager {
 			if (tooth.toothID === toothId) {
 				return {
 					...tooth,
-					color,
+					defaultColor: color,
 					surfaceColors: {},
 				};
 			}
@@ -403,7 +403,7 @@ export class ToothChartDataManager {
 			if (primaryToothId && tooth.toothID === primaryToothId) {
 				return {
 					...tooth,
-					visible: true,
+					isVisible: true,
 				};
 			}
 			return tooth;
@@ -432,7 +432,7 @@ export class ToothChartDataManager {
 			if (primaryToothId && tooth.toothID === primaryToothId) {
 				return {
 					...tooth,
-					visible: false,
+					isVisible: false,
 				};
 			}
 			return tooth;
@@ -449,7 +449,7 @@ export class ToothChartDataManager {
 				if (updatedTooth.isPrimary) {
 					return {
 						...updatedTooth,
-						visible: true,
+						isVisible: true,
 					};
 				}
 				return {
@@ -469,7 +469,7 @@ export class ToothChartDataManager {
 				if (updatedTooth.isPrimary) {
 					return {
 						...updatedTooth,
-						visible: false,
+						isVisible: false,
 					};
 				}
 
@@ -505,7 +505,7 @@ export class ToothChartDataManager {
 		const newAnnotation: ToothAnnotation = {
 			...annotation,
 			id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
-			createdAt: new Date(),
+			// createdAt: new Date(),
 		};
 
 		return {

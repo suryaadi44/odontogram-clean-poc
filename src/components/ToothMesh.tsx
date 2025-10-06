@@ -35,7 +35,7 @@ const ToothModel: React.FC<{
 	const getBaseColor = () => {
 		if (isSelected) return "#FFD700";
 		if (hovered) return "#ADD8E6";
-		return tooth.color;
+		return tooth.defaultColor;
 	};
 
 	const toothModel = useOBJModel(
@@ -148,7 +148,7 @@ const ToothMesh: React.FC<ToothMeshProps> = ({
 		document.body.style.cursor = "default";
 	};
 
-	if (!tooth.visible) {
+	if (!tooth.isVisible) {
 		return null;
 	}
 
@@ -156,7 +156,7 @@ const ToothMesh: React.FC<ToothMeshProps> = ({
 		const getColor = () => {
 			if (isSelected) return "#FFD700";
 			if (hovered) return "#ADD8E6";
-			return tooth.color;
+			return tooth.defaultColor;
 		};
 
 		if (tooth.isImplant) {
@@ -167,7 +167,7 @@ const ToothMesh: React.FC<ToothMeshProps> = ({
 						<meshStandardMaterial
 							color={getColor()}
 							transparent
-							opacity={tooth.visible ? 1.0 : 0.3}
+							opacity={tooth.isVisible ? 1.0 : 0.3}
 						/>
 					</mesh>
 
@@ -176,7 +176,7 @@ const ToothMesh: React.FC<ToothMeshProps> = ({
 						<meshStandardMaterial
 							color="#F5F5DC"
 							transparent
-							opacity={tooth.visible ? 0.2 : 0.1}
+							opacity={tooth.isVisible ? 0.2 : 0.1}
 						/>
 					</mesh>
 
@@ -200,7 +200,7 @@ const ToothMesh: React.FC<ToothMeshProps> = ({
 					<meshStandardMaterial
 						color={getColor()}
 						transparent
-						opacity={tooth.visible ? 1.0 : 0.3}
+						opacity={tooth.isVisible ? 1.0 : 0.3}
 					/>
 				</mesh>
 
@@ -210,7 +210,7 @@ const ToothMesh: React.FC<ToothMeshProps> = ({
 					<meshStandardMaterial
 						color="#F5F5DC"
 						transparent
-						opacity={tooth.visible ? 0.8 : 0.2}
+						opacity={tooth.isVisible ? 0.8 : 0.2}
 					/>
 				</mesh>
 			</group>

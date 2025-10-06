@@ -236,7 +236,7 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 		tooth: ToothGraphic,
 		yPosition: number
 	) => {
-		if (tooth.hideNumber || (!tooth.visible && !tooth.isImplant)) {
+		if (tooth.isHideNumber || (!tooth.isVisible && !tooth.isImplant)) {
 			return null;
 		}
 
@@ -266,7 +266,7 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 		tooth: ToothGraphic,
 		yPosition: number
 	) => {
-		if (tooth.hideNumber) {
+		if (tooth.isHideNumber) {
 			return null;
 		}
 
@@ -427,14 +427,14 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 						.filter(
 							(tooth) =>
 								ToothPositionData.isMaxillary(tooth.toothID) &&
-								tooth.visible
+								tooth.isVisible
 						)
 						.map((tooth) => renderPermanentToothNumber(tooth, 5))}
 					{data.teeth
 						.filter(
 							(tooth) =>
 								!ToothPositionData.isMaxillary(tooth.toothID) &&
-								tooth.visible
+								tooth.isVisible
 						)
 						.map((tooth) => renderPermanentToothNumber(tooth, -5))}
 				</group>
@@ -443,7 +443,7 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 						.filter(
 							(tooth) =>
 								ToothPositionData.isMaxillary(tooth.toothID) &&
-								tooth.visible &&
+								tooth.isVisible &&
 								tooth.isPrimaryCounterpartActive
 						)
 						.map((tooth) => renderPrimaryToothNumber(tooth, 8))}
@@ -451,7 +451,7 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 						.filter(
 							(tooth) =>
 								!ToothPositionData.isMaxillary(tooth.toothID) &&
-								tooth.visible &&
+								tooth.isVisible &&
 								tooth.isPrimaryCounterpartActive
 						)
 						.map((tooth) => renderPrimaryToothNumber(tooth, -8))}

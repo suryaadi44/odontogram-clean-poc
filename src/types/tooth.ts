@@ -1,33 +1,33 @@
-import { ToothAnnotation } from './annotation';
+import { ToothAnnotation } from "./annotation";
 
 export interface ToothGraphic {
 	toothID: string;
-	visible: boolean;
-	hideNumber: boolean;
-	position: [number, number, number];
-	rotation: [number, number, number];
-	color: string;
+	isVisible: boolean;
+	isHideNumber: boolean;
+	position: [number, number, number]; // FE only
+	rotation: [number, number, number]; // FE only
+	defaultColor: string;
 	isImplant: boolean;
 	isRCT: boolean;
-	isPontic: boolean;
-	isCrown: boolean;
-	drawBigX: boolean;
+	// isPontic: boolean;
+	// isCrown: boolean;
+	drawBigX: boolean; // for extraction
 	colorX: string;
 	colorRCT: string;
 	surfaceColors: { [surface: string]: string };
-	
-	isPrimary: boolean; 
-    isPrimaryCounterpartActive: boolean; 
-	
+
+	isPrimary: boolean; // true if the tooth is a primary (baby) tooth, for FE only
+	isPrimaryCounterpartActive: boolean; // true if the primary tooth counterpart is active (visible), if active, show primary tooth number and offset position of primary tooth
+
 	// Offset
 	shiftM: number; // Mesial/Distal shift (positive = mesial, negative = distal)
 	shiftO: number; // Occlusal/Vertical shift (positive = supereruption)
 	shiftB: number; // Buccal/Lingual shift (positive = buccal, negative = lingual)
-	
+
 	// Rotation
-	rotate: number;  // Rotation about Y axis (positive = clockwise from occlusal view)
-	tipM: number;    // Mesial/Distal tip about Z axis (positive = mesial tip)
-	tipB: number;    // Buccal/Lingual tip about X axis (positive = buccal tip)
+	rotate: number; // Rotation about Y axis (positive = clockwise from occlusal view)
+	tipM: number; // Mesial/Distal tip about Z axis (positive = mesial tip)
+	tipB: number; // Buccal/Lingual tip about X axis (positive = buccal tip)
 }
 
 export interface ToothPosition {
@@ -57,8 +57,8 @@ export enum ToothSurface {
 	Facial = "F",
 	Incisal = "I",
 	Vestibular = "V",
-    Cementum = "CEMENTUM",
-    Enamel = "ENAMEL",
+	Cementum = "CEMENTUM",
+	Enamel = "ENAMEL",
 }
 
 export enum ChartTool {

@@ -5,7 +5,6 @@ export interface ToothAnnotation {
 	text: string;
 	position: [number, number, number]; 
 	isVisible: boolean;
-    createdAt: Date;
 }
 
 export interface AnnotationState {
