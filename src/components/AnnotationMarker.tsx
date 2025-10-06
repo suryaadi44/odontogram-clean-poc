@@ -25,15 +25,14 @@ const AnnotationMarker: React.FC<AnnotationMarkerProps> = ({
 				onClick={() => onClick(annotation)}
 			>
 				<svg
-					height="34"
-					width="34"
-					transform="translate(-16 -16)"
+					height="25"
+					width="25"
 					style={{ cursor: "pointer" }}
 				>
 					<circle
-						cx="17"
-						cy="17"
-						r="16"
+						cx="15"
+						cy="15"
+						r="15"
 						stroke="white"
 						strokeWidth="2"
 						fill={

@@ -30,6 +30,30 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 	currentTool,
 	onDataChange,
 }) => {
+	const [hoveredTooth, setHoveredTooth] = useState<string | null>(null);
+	const [enableRotation, setEnableRotation] = useState(true);
+	const [enablePan, setEnablePan] = useState(true);
+	const [enableZoom, setEnableZoom] = useState(true);
+	const [is2DPaintMode, setIs2DPaintMode] = useState(false);
+	const [isPaintVisible, setIsPaintVisible] = useState(true);
+	const [paintStrokes, setPaintStrokes] = useState<Stroke[]>([]);
+	const [brushColor, setBrushColor] = useState("#ff0000");
+	const [brushSize, setBrushSize] = useState(3);
+	const [isErasing, setIsErasing] = useState(false);
+	const [showCameraToolbar, setShowCameraToolbar] = useState(false);
+	const cameraControlsRef = useRef<ChartViewControlsHandle>(null);
+
+	const [selectedAnnotationId, setSelectedAnnotationId] = useState<
+		string | null
+	>(null);
+	const [showCreateAnnotationDialog, setShowCreateAnnotationDialog] =
+		useState(false);
+	const [annotationDialogData, setAnnotationDialogData] = useState<{
+		toothId: string;
+		position: [number, number, number];
+		viewType: "top" | "face";
+	} | null>(null);
+
 	const handleToothClick = (
 		toothId: string,
 		viewType: "top" | "face",
@@ -41,7 +65,7 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 			const toothPosition = ToothPositionData.getPosition(toothId);
 			const annotationPosition = clickPosition || [
 				toothPosition.x,
-				toothPosition.y + 20,
+				toothPosition.y,
 				toothPosition.z,
 			];
 
@@ -93,29 +117,6 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 		setShowCreateAnnotationDialog(false);
 		setAnnotationDialogData(null);
 	}, []);
-	const [hoveredTooth, setHoveredTooth] = useState<string | null>(null);
-	const [enableRotation, setEnableRotation] = useState(true);
-	const [enablePan, setEnablePan] = useState(true);
-	const [enableZoom, setEnableZoom] = useState(true);
-	const [is2DPaintMode, setIs2DPaintMode] = useState(false);
-	const [isPaintVisible, setIsPaintVisible] = useState(true);
-	const [paintStrokes, setPaintStrokes] = useState<Stroke[]>([]);
-	const [brushColor, setBrushColor] = useState("#ff0000");
-	const [brushSize, setBrushSize] = useState(3);
-	const [isErasing, setIsErasing] = useState(false);
-	const [showCameraToolbar, setShowCameraToolbar] = useState(false);
-	const cameraControlsRef = useRef<ChartViewControlsHandle>(null);
-
-	const [selectedAnnotationId, setSelectedAnnotationId] = useState<
-		string | null
-	>(null);
-	const [showCreateAnnotationDialog, setShowCreateAnnotationDialog] =
-		useState(false);
-	const [annotationDialogData, setAnnotationDialogData] = useState<{
-		toothId: string;
-		position: [number, number, number];
-		viewType: "top" | "face";
-	} | null>(null);
 
 	const handleToothHover = (toothId: string | null) => {
 		if (is2DPaintMode) return;

@@ -6,10 +6,3 @@ export interface ToothAnnotation {
 	position: [number, number, number]; 
 	isVisible: boolean;
 }
-
-export interface AnnotationState {
-	annotations: ToothAnnotation[];
-	selectedAnnotationId: string | null;
-	isCreatingAnnotation: boolean;
-	newAnnotationData: Partial<ToothAnnotation> | null;
-}
