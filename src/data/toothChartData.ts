@@ -10,7 +10,6 @@ export class ToothChartDataManager {
 		return {
 			toothID: toothId,
 			isVisible: !isPrimary, // hide primary teeth by default
-			isHideNumber: false,
 			position: [position.x, position.y, position.z],
 			rotation: [0, 0, 0],
 			defaultColor: "#FAFAF0",

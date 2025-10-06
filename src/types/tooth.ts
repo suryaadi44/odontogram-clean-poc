@@ -2,8 +2,7 @@ import { ToothAnnotation } from "./annotation";
 
 export interface ToothGraphic {
 	toothID: string;
-	isVisible: boolean;
-	isHideNumber: boolean;
+	isVisible: boolean; // for toggle missing
 	position: [number, number, number]; // FE only
 	rotation: [number, number, number]; // FE only
 	defaultColor: string;

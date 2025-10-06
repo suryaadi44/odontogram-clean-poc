@@ -236,7 +236,7 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 		tooth: ToothGraphic,
 		yPosition: number
 	) => {
-		if (tooth.isHideNumber || (!tooth.isVisible && !tooth.isImplant)) {
+		if (!tooth.isVisible) {
 			return null;
 		}
 
@@ -266,7 +266,7 @@ const ToothChartUnified: React.FC<ToothChartUnifiedProps> = ({
 		tooth: ToothGraphic,
 		yPosition: number
 	) => {
-		if (tooth.isHideNumber) {
+		if (!tooth.isVisible) {
 			return null;
 		}
 
