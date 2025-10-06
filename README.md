@@ -3,7 +3,9 @@
 Proof of concept for an odontogram application using React and Three.js.
 
 Preview Site: [Preview](https://odontogram-clean-poc.vercel.app)
+
 Suggested ERD: [ERD](https://dbdiagram.io/d/Odontogram-ERD-68e3f6b9d2b621e4228332f4)
+
 Suggested JSON Schema:
 
 ```json
