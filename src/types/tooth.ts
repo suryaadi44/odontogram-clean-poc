@@ -39,7 +39,7 @@ export interface ToothPosition {
 export interface ToothChartData {
 	teeth: ToothGraphic[];
 	selectedTeeth: string[];
-	selectedSurface: ToothSurface | null;
+	selectedSurfaces: ToothSurface[];
 	backgroundColor: string;
 	textColor: string;
 	textHighlightColor: string;

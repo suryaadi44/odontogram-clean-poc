@@ -129,8 +129,21 @@ function App() {
 		setToothChartData((prev) => ({ ...prev, selectedTeeth: [] }));
 	}, []);
 
-	const handleSelectSurface = useCallback((surface: ToothSurface | null) => {
-		setToothChartData((prev) => ({ ...prev, selectedSurface: surface }));
+	const handleSelectSurface = useCallback((surface: ToothSurface) => {
+		setToothChartData((prev) => 
+			ToothChartDataManager.toggleSelectedSurface(prev, surface)
+		);
+	}, []);
+
+	const handleSelectAllSurfaces = useCallback(() => {
+		setToothChartData((prev) => {
+			const allSelected = ToothChartDataManager.getAllSurfaces().every(
+				surface => ToothChartDataManager.isSurfaceSelected(prev, surface)
+			);
+			return allSelected 
+				? ToothChartDataManager.clearSelectedSurfaces(prev)
+				: ToothChartDataManager.selectAllSurfaces(prev);
+		});
 	}, []);
 
 	const handleTogglePrimaryForSelected = useCallback(() => {
@@ -198,6 +211,7 @@ function App() {
 						onToggleMissing={handleToggleMissing}
 						onClearSelection={handleClearSelection}
 						onSelectSurface={handleSelectSurface}
+						onSelectAllSurfaces={handleSelectAllSurfaces}
 						onTogglePrimaryForSelected={
 							handleTogglePrimaryForSelected
 						}

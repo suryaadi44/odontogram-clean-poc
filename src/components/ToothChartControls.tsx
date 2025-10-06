@@ -23,7 +23,8 @@ interface ToothChartControlsProps {
 	onToggleImplant: (toothId: string) => void;
 	onToggleMissing: (toothId: string) => void;
 	onClearSelection: () => void;
-	onSelectSurface: (surface: ToothSurface | null) => void;
+	onSelectSurface: (surface: ToothSurface) => void;
+	onSelectAllSurfaces: () => void;
 	onTogglePrimaryForSelected: () => void;
 	onSetAllToPrimary: () => void;
 	onSetAllToPermanent: () => void;
@@ -45,6 +46,7 @@ const ToothChartControls: React.FC<ToothChartControlsProps> = ({
 	onToggleMissing,
 	onClearSelection,
 	onSelectSurface,
+	onSelectAllSurfaces,
 	onTogglePrimaryForSelected,
 	onSetAllToPrimary,
 	onSetAllToPermanent,
@@ -257,14 +259,17 @@ const ToothChartControls: React.FC<ToothChartControlsProps> = ({
 
 									<button
 										onClick={() => {
-											if (data.selectedSurface) {
+											if (data.selectedSurfaces.length > 0) {
 												applyToSelectedTeeth(
-													(toothId) =>
-														onSetSurfaceColor(
-															toothId,
-															data.selectedSurface!,
-															selectedColor
-														)
+													(toothId) => {
+														data.selectedSurfaces.forEach(surface => 
+															onSetSurfaceColor(
+																toothId,
+																surface,
+																selectedColor
+															)
+														);
+													}
 												);
 											} else {
 												applyToSelectedTeeth(
@@ -292,44 +297,49 @@ const ToothChartControls: React.FC<ToothChartControlsProps> = ({
 										}}
 									>
 										Apply Color{" "}
-										{data.selectedSurface
-											? `to ${data.selectedSurface} Surface`
+										{data.selectedSurfaces.length > 0
+											? `to ${data.selectedSurfaces.join(", ")} Surface${data.selectedSurfaces.length > 1 ? "s" : ""}`
 											: "to Whole Tooth"}
 									</button>
 								</div>
 							</div>
 
-							<div style={{ marginBottom: "2px" }}>
-								<h4 style={{ color: "#2c3e50" }}>
-									Surface Selection
-								</h4>
-								<div
+						<div style={{ marginBottom: "2px" }}>
+							<h4 style={{ color: "#2c3e50" }}>
+								Surface Selection (Multi-Select)
+							</h4>
+							<div
+								style={{
+									display: "flex",
+									gap: "2px",
+									flexWrap: "wrap",
+									marginBottom: "2px",
+								}}
+							>
+								<button
+									onClick={onSelectAllSurfaces}
 									style={{
-										display: "flex",
-										gap: "2px",
-										flexWrap: "wrap",
-										marginBottom: "2px",
+										padding: "4px 8px",
+										backgroundColor: data.selectedSurfaces.length === Object.values(ToothSurface).length
+											? "#e74c3c"
+											: "#2c3e50",
+										color: "white",
+										border: "none",
+										borderRadius: "4px",
+										cursor: "pointer",
+										fontSize: "10px",
 									}}
 								>
-									<button
-										onClick={() => onSelectSurface(null)}
-										style={{
-											padding: "4px 8px",
-											backgroundColor:
-												!data.selectedSurface
-													? "#2c3e50"
-													: "#bdc3c7",
-											color: "white",
-											border: "none",
-											borderRadius: "4px",
-											cursor: "pointer",
-											fontSize: "10px",
-										}}
-									>
-										Whole Tooth
-									</button>
-									{Object.values(ToothSurface).map(
-										(surface) => (
+									{data.selectedSurfaces.length === Object.values(ToothSurface).length
+										? "Deselect All"
+										: data.selectedSurfaces.length === 0
+										? "Select All Surfaces"
+										: "Select All"}
+								</button>
+								{Object.values(ToothSurface).map(
+									(surface) => {
+										const isSelected = data.selectedSurfaces.includes(surface);
+										return (
 											<button
 												key={surface}
 												onClick={() =>
@@ -337,38 +347,38 @@ const ToothChartControls: React.FC<ToothChartControlsProps> = ({
 												}
 												style={{
 													padding: "4px 8px",
-													backgroundColor:
-														data.selectedSurface ===
-														surface
-															? "#9b59b6"
-															: "#bdc3c7",
+													backgroundColor: isSelected
+														? "#9b59b6"
+														: "#bdc3c7",
 													color: "white",
-													border: "none",
+													border: isSelected
+														? "2px solid #8e44ad"
+														: "1px solid #95a5a6",
 													borderRadius: "4px",
 													cursor: "pointer",
 													fontSize: "10px",
+													fontWeight: isSelected ? "bold" : "normal",
 												}}
 											>
 												{surface} Surface
 											</button>
-										)
-									)}
-								</div>
-								<p
-									style={{
-										fontSize: "10px",
-										color: "#7f8c8d",
-										margin: 0,
-									}}
-								>
-									Selected Surface:{" "}
-									{data.selectedSurface
-										? `${data.selectedSurface} Surface`
-										: "Whole Tooth"}
-								</p>
+										);
+									}
+								)}
 							</div>
-
-							<div style={{ marginBottom: "2px" }}>
+							<p
+								style={{
+									fontSize: "10px",
+									color: "#7f8c8d",
+									margin: 0,
+								}}
+							>
+								Selected Surfaces ({data.selectedSurfaces.length}):{" "}
+								{data.selectedSurfaces.length > 0
+									? data.selectedSurfaces.join(", ")
+									: "None (Whole Tooth)"}
+							</p>
+						</div>							<div style={{ marginBottom: "2px" }}>
 								<h4 style={{ color: "#2c3e50" }}>
 									Primary Tooth
 								</h4>

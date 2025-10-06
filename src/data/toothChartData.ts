@@ -1,4 +1,4 @@
-import { ToothGraphic, ToothChartData } from "../types/tooth";
+import { ToothGraphic, ToothChartData, ToothSurface } from "../types/tooth";
 import { ToothAnnotation } from "../types/annotation";
 import { ToothPositionData } from "./toothPositions";
 import { ToothUtils } from "../utils/toothUtils";
@@ -48,7 +48,7 @@ export class ToothChartDataManager {
 		return {
 			teeth,
 			selectedTeeth: [],
-			selectedSurface: null,
+			selectedSurfaces: [],
 			backgroundColor: "#969197",
 			textColor: "#FFFFFF",
 			textHighlightColor: "#FF0000",
@@ -574,5 +574,51 @@ export class ToothChartDataManager {
 		return data.annotations.filter(
 			(annotation) => annotation.toothId === toothId
 		);
+	}
+
+	static addSelectedSurface(
+		data: ToothChartData,
+		surface: ToothSurface
+	): ToothChartData {
+		const selectedSurfaces = [...data.selectedSurfaces];
+		if (!selectedSurfaces.includes(surface)) {
+			selectedSurfaces.push(surface);
+		}
+		return { ...data, selectedSurfaces };
+	}
+
+	static removeSelectedSurface(
+		data: ToothChartData,
+		surface: ToothSurface
+	): ToothChartData {
+		const selectedSurfaces = data.selectedSurfaces.filter(s => s !== surface);
+		return { ...data, selectedSurfaces };
+	}
+
+	static toggleSelectedSurface(
+		data: ToothChartData,
+		surface: ToothSurface
+	): ToothChartData {
+		const isSelected = data.selectedSurfaces.includes(surface);
+		return isSelected 
+			? this.removeSelectedSurface(data, surface)
+			: this.addSelectedSurface(data, surface);
+	}
+
+	static selectAllSurfaces(data: ToothChartData): ToothChartData {
+		const allSurfaces = Object.values(ToothSurface) as ToothSurface[];
+		return { ...data, selectedSurfaces: [...allSurfaces] };
+	}
+
+	static clearSelectedSurfaces(data: ToothChartData): ToothChartData {
+		return { ...data, selectedSurfaces: [] };
+	}
+
+	static isSurfaceSelected(data: ToothChartData, surface: ToothSurface): boolean {
+		return data.selectedSurfaces.includes(surface);
+	}
+
+	static getAllSurfaces(): ToothSurface[] {
+		return Object.values(ToothSurface) as ToothSurface[];
 	}
 }
