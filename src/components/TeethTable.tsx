@@ -332,6 +332,7 @@ const TeethTable: React.FC<TeethTableProps> = ({
 												})
 											}
 											style={{ cursor: "pointer" }}
+                                            disabled={tooth.isPrimary}
 										/>
 									</td>
 									<td
