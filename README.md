@@ -2,7 +2,8 @@
 
 Proof of concept for an odontogram application using React and Three.js.
 
-Suggested ERD: ![ERD](https://dbdiagram.io/d/Odontogram-ERD-68e3f6b9d2b621e4228332f4)
+Preview Site: [Preview](https://odontogram-clean-poc.vercel.app)
+Suggested ERD: [ERD](https://dbdiagram.io/d/Odontogram-ERD-68e3f6b9d2b621e4228332f4)
 Suggested JSON Schema:
 
 ```json
@@ -89,3 +90,15 @@ Suggested JSON Schema:
   ]
 }
 ```
+
+## How to Run Locally
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+3. Open your browser and navigate to `http://localhost:5173` to view the application.
