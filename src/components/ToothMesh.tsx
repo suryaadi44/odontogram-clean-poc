@@ -45,7 +45,8 @@ const ToothModel: React.FC<{
 		tooth.isImplant, // hideCementum when it's an implant
 		false,
 		isSelected,
-		hovered
+		hovered,
+        tooth.isPrimaryCounterpartActive 
 	);
 
 	const implantModel = useOBJModel(
