@@ -84,19 +84,19 @@ export class ToothPositionData {
 				return -0.7;
 			case "L": 
 			case "T": 
-				return 0;
+				return -0;
 			case "K": 
 			case "S":
-				return 2;
+				return -3.4;
 			case "M": 
 			case "R":
-				return 2.8;
+				return -2.6;
 			case "N": 
 			case "Q": 
-				return 1.8;
+				return -1.2;
 			case "O": 
 			case "P":
-				return 0.7;
+				return -0.4;
 			default:
 				return 0;
 		}
@@ -332,7 +332,7 @@ export class ToothPositionData {
 		if (!isNaN(num)) {
 			return (num >= 1 && num <= 8) || (num >= 25 && num <= 32);
 		}
-		return ["A", "B", "C", "D", "E", "K", "L", "M", "N", "O"].includes(
+		return ["A", "B", "C", "D", "E", "P", "Q", "R", "S", "T"].includes(
 			toothId
 		);
 	}
