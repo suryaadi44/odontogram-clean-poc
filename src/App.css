@@ -36,6 +36,29 @@ html {
 	align-items: center;
 }
 
+/* Main container responsive layout */
+.main-container {
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	padding: 20px;
+	display: flex;
+	gap: 20px;
+	align-items: flex-start;
+	box-sizing: border-box;
+	background-color: #ffffff;
+}
+
+.controls-container {
+	flex: 0 0 600px;
+	min-width: 400px;
+}
+
+.chart-container {
+	flex: 1;
+	min-width: 0;
+}
+
 /* Headers and text */
 h1,
 h2,
@@ -138,9 +161,37 @@ label:hover {
 }
 
 /* Responsive design */
+@media (max-width: 1200px) {
+	.main-container {
+		flex-direction: column;
+		height: auto;
+		min-height: 100vh;
+		align-items: stretch;
+	}
+
+	.controls-container {
+		flex: none;
+		width: 100%;
+		min-width: 0;
+		margin-bottom: 20px;
+	}
+
+	.chart-container {
+		flex: 1;
+		width: 100%;
+		min-width: 0;
+		min-height: 500px;
+	}
+}
+
 @media (max-width: 768px) {
 	.App {
 		padding: 2px;
+	}
+
+	.main-container {
+		padding: 10px;
+		gap: 15px;
 	}
 
 	h1 {
@@ -154,6 +205,10 @@ label:hover {
 
 	.flex {
 		flex-direction: column;
+	}
+
+	.chart-container {
+		min-height: 400px;
 	}
 }
 

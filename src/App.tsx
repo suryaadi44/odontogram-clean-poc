@@ -152,59 +152,42 @@ function App() {
 
 	return (
 		<div className="App">
-			<main
-				style={{
-					width: "100%",
-					maxWidth: "95vw",
-					margin: "0 auto",
-					padding: "20px",
-					display: "flex",
-					flexDirection: "column",
-					alignItems: "center",
-				}}
-			>
-				<div
-					style={{
-						display: "flex",
-						gap: "20px",
-						marginBottom: "20px",
-						flexWrap: "wrap",
-					}}
-				>
-					<div style={{ flex: "1", minWidth: "300px" }}>
-						<ToothChartControls
-							data={toothChartData}
-							currentTool={currentTool}
-							selectedColor={selectedColor}
-							selectedTeeth={toothChartData.selectedTeeth}
-							onToolChange={setCurrentTool}
-							onColorChange={setSelectedColor}
-							onSetToothVisible={handleSetToothVisible}
-							onSetToothColor={handleSetToothColor}
-							onSetSurfaceColor={handleSetSurfaceColor}
-							onToggleExtraction={handleToggleExtraction}
-							onToggleRCT={handleToggleRCT}
-							onToggleImplant={handleToggleImplant}
-							onToggleMissing={handleToggleMissing}
-							onClearSelection={handleClearSelection}
-							onSelectSurface={handleSelectSurface}
-							onTogglePrimaryForSelected={
-								handleTogglePrimaryForSelected
-							}
-							onSetAllToPrimary={handleSetAllToPrimary}
-							onSetAllToPermanent={handleSetAllToPermanent}
-							onDataChange={setToothChartData}
-						/>
-					</div>
+			<main className="main-container">
+				<div className="controls-container">
+					<ToothChartControls
+						data={toothChartData}
+						currentTool={currentTool}
+						selectedColor={selectedColor}
+						selectedTeeth={toothChartData.selectedTeeth}
+						onToolChange={setCurrentTool}
+						onColorChange={setSelectedColor}
+						onSetToothVisible={handleSetToothVisible}
+						onSetToothColor={handleSetToothColor}
+						onSetSurfaceColor={handleSetSurfaceColor}
+						onToggleExtraction={handleToggleExtraction}
+						onToggleRCT={handleToggleRCT}
+						onToggleImplant={handleToggleImplant}
+						onToggleMissing={handleToggleMissing}
+						onClearSelection={handleClearSelection}
+						onSelectSurface={handleSelectSurface}
+						onTogglePrimaryForSelected={
+							handleTogglePrimaryForSelected
+						}
+						onSetAllToPrimary={handleSetAllToPrimary}
+						onSetAllToPermanent={handleSetAllToPermanent}
+						onDataChange={setToothChartData}
+					/>
 				</div>
 
-				<ToothChartUnified
-					data={toothChartData}
-					onToothClick={handleToothClick}
-					onToothHover={handleToothHover}
-					currentTool={currentTool}
-					onDataChange={setToothChartData}
-				/>
+				<div className="chart-container">
+					<ToothChartUnified
+						data={toothChartData}
+						onToothClick={handleToothClick}
+						onToothHover={handleToothHover}
+						currentTool={currentTool}
+						onDataChange={setToothChartData}
+					/>
+				</div>
 			</main>
 		</div>
 	);
