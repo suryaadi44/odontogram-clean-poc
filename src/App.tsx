@@ -139,6 +139,12 @@ function App() {
 		);
 	}, []);
 
+	const handleTogglePrimary = useCallback((toothId: string) => {
+		setToothChartData((prev) =>
+			ToothChartDataManager.togglePrimary(prev, toothId)
+		);
+	}, []);
+
 	const handleSetAllToPrimary = useCallback(() => {
 		setToothChartData((prev) =>
 			ToothChartDataManager.setAllToPrimary(prev)
@@ -214,6 +220,7 @@ function App() {
 						data={toothChartData}
 						onToothSelect={handleTableToothSelect}
 						onToothUpdate={handleTableToothUpdate}
+                        onTogglePrimary={handleTogglePrimary}
 					/>
 				</div>
 			</main>

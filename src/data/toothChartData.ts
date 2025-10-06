@@ -497,6 +497,21 @@ export class ToothChartDataManager {
 		return updatedData;
 	}
 
+    static togglePrimary(data: ToothChartData, toothId: string): ToothChartData {
+		let updatedData = { ...data };
+
+		if (ToothUtils.isPermanent(toothId)) {
+			const tooth = this.getTooth(updatedData, toothId);
+			if (tooth?.isPrimaryCounterpartActive) {
+				updatedData = this.setPermanent(updatedData, toothId);
+			} else {
+				updatedData = this.setPrimary(updatedData, toothId);
+			}
+		}
+
+		return updatedData;
+	}
+
 	static addAnnotation(
 		data: ToothChartData,
 		annotation: Omit<ToothAnnotation, "id" | "createdAt">

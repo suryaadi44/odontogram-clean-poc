@@ -7,12 +7,14 @@ interface TeethTableProps {
 	data: ToothChartData;
 	onToothSelect: (toothId: string, isSelected: boolean) => void;
 	onToothUpdate: (toothId: string, updates: Partial<ToothGraphic>) => void;
+	onTogglePrimary: (toothId: string) => void;
 }
 
 const TeethTable: React.FC<TeethTableProps> = ({
 	data,
 	onToothSelect,
 	onToothUpdate,
+	onTogglePrimary,
 }) => {
 	const [sortField, setSortField] = useState<keyof ToothGraphic>("toothID");
 	const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
@@ -34,10 +36,26 @@ const TeethTable: React.FC<TeethTableProps> = ({
 		} else if (ToothUtils.isPrimary(toothId)) {
 			// Primary teeth order: A-J (maxillary), K-T (mandibular)
 			const primaryOrder: { [key: string]: number } = {
-				A: 100, B: 101, C: 102, D: 103, E: 104,
-				F: 105, G: 106, H: 107, I: 108, J: 109,
-				K: 110, L: 111, M: 112, N: 113, O: 114,
-				P: 115, Q: 116, R: 117, S: 118, T: 119
+				A: 100,
+				B: 101,
+				C: 102,
+				D: 103,
+				E: 104,
+				F: 105,
+				G: 106,
+				H: 107,
+				I: 108,
+				J: 109,
+				K: 110,
+				L: 111,
+				M: 112,
+				N: 113,
+				O: 114,
+				P: 115,
+				Q: 116,
+				R: 117,
+				S: 118,
+				T: 119,
 			};
 			return primaryOrder[toothId] || 999;
 		}
@@ -71,7 +89,10 @@ const TeethTable: React.FC<TeethTableProps> = ({
 					return sortDirection === "asc" ? result : -result;
 				}
 
-				if (typeof aValue === "boolean" && typeof bValue === "boolean") {
+				if (
+					typeof aValue === "boolean" &&
+					typeof bValue === "boolean"
+				) {
 					const result = aValue === bValue ? 0 : aValue ? 1 : -1;
 					return sortDirection === "asc" ? result : -result;
 				}
@@ -84,10 +105,14 @@ const TeethTable: React.FC<TeethTableProps> = ({
 	}, [data.teeth, filter, sortField, sortDirection]);
 
 	const getToothAnnotations = (toothId: string): ToothAnnotation[] => {
-		return data.annotations.filter((annotation) => annotation.toothId === toothId);
+		return data.annotations.filter(
+			(annotation) => annotation.toothId === toothId
+		);
 	};
 
-	const formatSurfaceColors = (surfaceColors: { [surface: string]: string }) => {
+	const formatSurfaceColors = (surfaceColors: {
+		[surface: string]: string;
+	}) => {
 		return Object.entries(surfaceColors)
 			.map(([surface, color]) => `${surface}: ${color}`)
 			.join(", ");
@@ -143,41 +168,106 @@ const TeethTable: React.FC<TeethTableProps> = ({
 				/>
 			</div>
 
-			<div style={{ overflowX: "auto", border: "1px solid #dee2e6", borderRadius: "8px" }}>
-				<table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px" }}>
+			<div
+				style={{
+					overflowX: "auto",
+					border: "1px solid #dee2e6",
+					borderRadius: "8px",
+				}}
+			>
+				<table
+					style={{
+						width: "100%",
+						borderCollapse: "collapse",
+						fontSize: "12px",
+					}}
+				>
 					<thead>
 						<tr>
-							<th style={{ padding: "8px 12px", backgroundColor: "#f8f9fa", borderBottom: "2px solid #dee2e6", textAlign: "center", width: "50px" }}>
+							<th
+								style={{
+									padding: "8px 12px",
+									backgroundColor: "#f8f9fa",
+									borderBottom: "2px solid #dee2e6",
+									textAlign: "center",
+									width: "50px",
+								}}
+							>
 								No.
 							</th>
-							<th style={{ padding: "8px 12px", backgroundColor: "#f8f9fa", borderBottom: "2px solid #dee2e6", textAlign: "center" }}>
+							<th
+								style={{
+									padding: "8px 12px",
+									backgroundColor: "#f8f9fa",
+									borderBottom: "2px solid #dee2e6",
+									textAlign: "center",
+								}}
+							>
 								Select
 							</th>
-							<SortableHeader field="toothID">Tooth ID</SortableHeader>
-							<SortableHeader field="isVisible">Visible</SortableHeader>
-							<SortableHeader field="isImplant">Implant</SortableHeader>
+							<SortableHeader field="toothID">
+								Tooth ID
+							</SortableHeader>
+							<SortableHeader field="isVisible">
+								Visible
+							</SortableHeader>
+							<SortableHeader field="isImplant">
+								Implant
+							</SortableHeader>
 							<SortableHeader field="isRCT">RCT</SortableHeader>
-							<SortableHeader field="drawBigX">Extracted</SortableHeader>
-							<th style={{ padding: "8px 12px", backgroundColor: "#f8f9fa", borderBottom: "2px solid #dee2e6", textAlign: "left" }}>
+							<SortableHeader field="drawBigX">
+								Extracted
+							</SortableHeader>
+							<th
+								style={{
+									padding: "8px 12px",
+									backgroundColor: "#f8f9fa",
+									borderBottom: "2px solid #dee2e6",
+									textAlign: "left",
+								}}
+							>
 								Surface Colors
 							</th>
-							<SortableHeader field="isPrimary">Primary</SortableHeader>
-							<SortableHeader field="isPrimaryCounterpartActive">Primary Active</SortableHeader>
-							<SortableHeader field="shiftM">Shift M</SortableHeader>
-							<SortableHeader field="shiftO">Shift O</SortableHeader>
-							<SortableHeader field="shiftB">Shift B</SortableHeader>
-							<SortableHeader field="rotate">Rotate</SortableHeader>
+							<SortableHeader field="isPrimary">
+								Primary
+							</SortableHeader>
+							<SortableHeader field="isPrimaryCounterpartActive">
+								Primary Active
+							</SortableHeader>
+							<SortableHeader field="shiftM">
+								Shift M
+							</SortableHeader>
+							<SortableHeader field="shiftO">
+								Shift O
+							</SortableHeader>
+							<SortableHeader field="shiftB">
+								Shift B
+							</SortableHeader>
+							<SortableHeader field="rotate">
+								Rotate
+							</SortableHeader>
 							<SortableHeader field="tipM">Tip M</SortableHeader>
 							<SortableHeader field="tipB">Tip B</SortableHeader>
-							<th style={{ padding: "8px 12px", backgroundColor: "#f8f9fa", borderBottom: "2px solid #dee2e6", textAlign: "left" }}>
+							<th
+								style={{
+									padding: "8px 12px",
+									backgroundColor: "#f8f9fa",
+									borderBottom: "2px solid #dee2e6",
+									textAlign: "left",
+								}}
+							>
 								Annotations
 							</th>
 						</tr>
 					</thead>
 					<tbody>
 						{filteredAndSortedTeeth.map((tooth, index) => {
-							const isSelected = data.selectedTeeth.includes(tooth.toothID);
-							const annotations = getToothAnnotations(tooth.toothID);
+							const isSelected = data.selectedTeeth.includes(
+								tooth.toothID
+							);
+							const annotations = getToothAnnotations(
+								tooth.toothID
+							);
 
 							return (
 								<tr
@@ -191,23 +281,48 @@ const TeethTable: React.FC<TeethTableProps> = ({
 										borderBottom: "1px solid #dee2e6",
 									}}
 								>
-									<td style={{ padding: "8px 12px", textAlign: "center", fontWeight: "600", color: "#6c757d" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+											fontWeight: "600",
+											color: "#6c757d",
+										}}
+									>
 										{index + 1}
 									</td>
-									<td style={{ padding: "8px 12px", textAlign: "center" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+										}}
+									>
 										<input
 											type="checkbox"
 											checked={isSelected}
 											onChange={(e) =>
-												onToothSelect(tooth.toothID, e.target.checked)
+												onToothSelect(
+													tooth.toothID,
+													e.target.checked
+												)
 											}
 											style={{ cursor: "pointer" }}
 										/>
 									</td>
-									<td style={{ padding: "8px 12px", fontWeight: "600" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											fontWeight: "600",
+										}}
+									>
 										{tooth.toothID}
 									</td>
-									<td style={{ padding: "8px 12px", textAlign: "center" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+										}}
+									>
 										<input
 											type="checkbox"
 											checked={tooth.isVisible}
@@ -219,7 +334,12 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											style={{ cursor: "pointer" }}
 										/>
 									</td>
-									<td style={{ padding: "8px 12px", textAlign: "center" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+										}}
+									>
 										<input
 											type="checkbox"
 											checked={tooth.isImplant}
@@ -231,7 +351,12 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											style={{ cursor: "pointer" }}
 										/>
 									</td>
-									<td style={{ padding: "8px 12px", textAlign: "center" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+										}}
+									>
 										<input
 											type="checkbox"
 											checked={tooth.isRCT}
@@ -243,7 +368,12 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											style={{ cursor: "pointer" }}
 										/>
 									</td>
-									<td style={{ padding: "8px 12px", textAlign: "center" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+										}}
+									>
 										<input
 											type="checkbox"
 											checked={tooth.drawBigX}
@@ -255,30 +385,55 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											style={{ cursor: "pointer" }}
 										/>
 									</td>
-									<td style={{ padding: "8px 12px", fontSize: "10px", maxWidth: "150px" }}>
-										<div style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
-											{formatSurfaceColors(tooth.surfaceColors)}
+									<td
+										style={{
+											padding: "8px 12px",
+											fontSize: "10px",
+											maxWidth: "150px",
+										}}
+									>
+										<div
+											style={{
+												overflow: "hidden",
+												textOverflow: "ellipsis",
+											}}
+										>
+											{formatSurfaceColors(
+												tooth.surfaceColors
+											)}
 										</div>
 									</td>
-									<td style={{ padding: "8px 12px", textAlign: "center" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+										}}
+									>
 										<input
 											type="checkbox"
 											checked={tooth.isPrimary}
 											style={{ cursor: "pointer" }}
-                                            disabled
+											disabled
 										/>
 									</td>
-									<td style={{ padding: "8px 12px", textAlign: "center" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											textAlign: "center",
+										}}
+									>
 										<input
 											type="checkbox"
-											checked={tooth.isPrimaryCounterpartActive}
-											onChange={(e) =>
-												onToothUpdate(tooth.toothID, {
-													isPrimaryCounterpartActive: e.target.checked,
-												})
+											checked={
+												tooth.isPrimaryCounterpartActive
+											}
+											onChange={() =>
+												onTogglePrimary(tooth.toothID)
 											}
 											style={{ cursor: "pointer" }}
-                                            disabled={ToothUtils.isPrimary(tooth.toothID)}
+											disabled={ToothUtils.isPrimary(
+												tooth.toothID
+											)}
 										/>
 									</td>
 									<td style={{ padding: "8px 12px" }}>
@@ -287,7 +442,10 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											value={tooth.shiftM}
 											onChange={(e) =>
 												onToothUpdate(tooth.toothID, {
-													shiftM: parseFloat(e.target.value) || 0,
+													shiftM:
+														parseFloat(
+															e.target.value
+														) || 0,
 												})
 											}
 											style={{
@@ -306,7 +464,10 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											value={tooth.shiftO}
 											onChange={(e) =>
 												onToothUpdate(tooth.toothID, {
-													shiftO: parseFloat(e.target.value) || 0,
+													shiftO:
+														parseFloat(
+															e.target.value
+														) || 0,
 												})
 											}
 											style={{
@@ -325,7 +486,10 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											value={tooth.shiftB}
 											onChange={(e) =>
 												onToothUpdate(tooth.toothID, {
-													shiftB: parseFloat(e.target.value) || 0,
+													shiftB:
+														parseFloat(
+															e.target.value
+														) || 0,
 												})
 											}
 											style={{
@@ -344,7 +508,10 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											value={tooth.rotate}
 											onChange={(e) =>
 												onToothUpdate(tooth.toothID, {
-													rotate: parseFloat(e.target.value) || 0,
+													rotate:
+														parseFloat(
+															e.target.value
+														) || 0,
 												})
 											}
 											style={{
@@ -363,7 +530,10 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											value={tooth.tipM}
 											onChange={(e) =>
 												onToothUpdate(tooth.toothID, {
-													tipM: parseFloat(e.target.value) || 0,
+													tipM:
+														parseFloat(
+															e.target.value
+														) || 0,
 												})
 											}
 											style={{
@@ -382,7 +552,10 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											value={tooth.tipB}
 											onChange={(e) =>
 												onToothUpdate(tooth.toothID, {
-													tipB: parseFloat(e.target.value) || 0,
+													tipB:
+														parseFloat(
+															e.target.value
+														) || 0,
 												})
 											}
 											style={{
@@ -395,30 +568,61 @@ const TeethTable: React.FC<TeethTableProps> = ({
 											step="0.1"
 										/>
 									</td>
-									<td style={{ padding: "8px 12px", maxWidth: "200px" }}>
+									<td
+										style={{
+											padding: "8px 12px",
+											maxWidth: "200px",
+										}}
+									>
 										<div style={{ fontSize: "10px" }}>
 											{annotations.length > 0 ? (
 												<div>
-													{annotations.map((annotation) => (
-														<div
-															key={annotation.id}
-															style={{
-																marginBottom: "2px",
-																padding: "2px 4px",
-																backgroundColor: "#e9ecef",
-																borderRadius: "2px",
-																border: "1px solid #ced4da",
-															}}
-															title={annotation.text}
-														>
-															<strong>{annotation.viewType}:</strong>{" "}
-															{annotation.text.substring(0, 30)}
-															{annotation.text.length > 30 ? "..." : ""}
-														</div>
-													))}
+													{annotations.map(
+														(annotation) => (
+															<div
+																key={
+																	annotation.id
+																}
+																style={{
+																	marginBottom:
+																		"2px",
+																	padding:
+																		"2px 4px",
+																	backgroundColor:
+																		"#e9ecef",
+																	borderRadius:
+																		"2px",
+																	border: "1px solid #ced4da",
+																}}
+																title={
+																	annotation.text
+																}
+															>
+																<strong>
+																	{
+																		annotation.viewType
+																	}
+																	:
+																</strong>{" "}
+																{annotation.text.substring(
+																	0,
+																	30
+																)}
+																{annotation.text
+																	.length > 30
+																	? "..."
+																	: ""}
+															</div>
+														)
+													)}
 												</div>
 											) : (
-												<span style={{ color: "#6c757d", fontStyle: "italic" }}>
+												<span
+													style={{
+														color: "#6c757d",
+														fontStyle: "italic",
+													}}
+												>
 													No annotations
 												</span>
 											)}
@@ -431,8 +635,15 @@ const TeethTable: React.FC<TeethTableProps> = ({
 				</table>
 			</div>
 
-			<div style={{ marginTop: "12px", fontSize: "14px", color: "#6c757d" }}>
-				Showing {filteredAndSortedTeeth.length} of {data.teeth.length} teeth
+			<div
+				style={{
+					marginTop: "12px",
+					fontSize: "14px",
+					color: "#6c757d",
+				}}
+			>
+				Showing {filteredAndSortedTeeth.length} of {data.teeth.length}{" "}
+				teeth
 			</div>
 		</div>
 	);
