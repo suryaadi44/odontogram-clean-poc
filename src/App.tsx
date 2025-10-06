@@ -1,7 +1,8 @@
 import { useState, useCallback } from "react";
 import ToothChartUnified from "./components/ToothChartUnified";
 import ToothChartControls from "./components/ToothChartControls";
-import { ToothChartData, ChartTool, ToothSurface } from "./types/tooth";
+import TeethTable from "./components/TeethTable";
+import { ToothChartData, ChartTool, ToothSurface, ToothGraphic } from "./types/tooth";
 import { ToothChartDataManager } from "./data/toothChartData";
 import "./App.css";
 
@@ -150,6 +151,27 @@ function App() {
 		);
 	}, []);
 
+	const handleTableToothSelect = useCallback(
+		(toothId: string, isSelected: boolean) => {
+			setToothChartData((prev) =>
+				ToothChartDataManager.setToothSelected(prev, toothId, isSelected)
+			);
+		},
+		[]
+	);
+
+	const handleTableToothUpdate = useCallback(
+		(toothId: string, updates: Partial<ToothGraphic>) => {
+			setToothChartData((prev) => {
+				const updatedTeeth = prev.teeth.map((tooth) =>
+					tooth.toothID === toothId ? { ...tooth, ...updates } : tooth
+				);
+				return { ...prev, teeth: updatedTeeth };
+			});
+		},
+		[]
+	);
+
 	return (
 		<div className="App">
 			<main className="main-container">
@@ -186,6 +208,12 @@ function App() {
 						onToothHover={handleToothHover}
 						currentTool={currentTool}
 						onDataChange={setToothChartData}
+					/>
+					
+					<TeethTable
+						data={toothChartData}
+						onToothSelect={handleTableToothSelect}
+						onToothUpdate={handleTableToothUpdate}
 					/>
 				</div>
 			</main>
